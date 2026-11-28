@@ -35,3 +35,16 @@ CREATE TABLE participants (
             'withdrawn'
         ))
 );
+-- =========================================
+-- 3. OBSERVATION DAYS
+-- =========================================
+
+CREATE TABLE observation_days (
+    observation_day_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    participant_id UUID NOT NULL REFERENCES participants(participant_id),
+    observation_date DATE NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT unique_participant_observation_day
+        UNIQUE (participant_id, observation_date)
+);
