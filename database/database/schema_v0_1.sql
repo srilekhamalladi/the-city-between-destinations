@@ -18,3 +18,20 @@ CREATE TABLE cities (
     timezone VARCHAR(100) NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+-- =========================================
+-- 2. PARTICIPANTS
+-- =========================================
+
+CREATE TABLE participants (
+    participant_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    consent_status VARCHAR(30) NOT NULL,
+    participation_type VARCHAR(50),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_consent_status
+        CHECK (consent_status IN (
+            'pending',
+            'granted',
+            'withdrawn'
+        ))
+);
