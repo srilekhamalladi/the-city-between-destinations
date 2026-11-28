@@ -1,0 +1,20 @@
+{
+  "city_id": "vijayawada_in",
+  "city_name": "Vijayawada",
+  "country": "India",
+  "admin_level": "municipal_boundary",
+  "boundary": {
+    "source": "replace_with_boundary_source",
+    "file": null,
+    "crs": "EPSG:4326"
+  },
+  "analysis_crs": "EPSG:32644",
+  "available_layers": [
+    "street_network",
+    "building_footprints",
+    "green_blue_infrastructure",
+    "land_surface_temperature",
+    "vegetation_index"
+  ],
+  "notes": "Illustrative configuration only. Verify boundary, CRS and layer availability before analysis."
+}
