@@ -48,3 +48,33 @@ CREATE TABLE observation_days (
     CONSTRAINT unique_participant_observation_day
         UNIQUE (participant_id, observation_date)
 );
+-- =========================================
+-- 4. DESTINATIONS
+-- =========================================
+
+CREATE TABLE destinations (
+    destination_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    destination_name VARCHAR(200) NOT NULL,
+    category VARCHAR(100),
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
+    source VARCHAR(100),
+    source_date DATE,
+    verification_status VARCHAR(30) DEFAULT 'unverified',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT valid_verification_status
+        CHECK (verification_status IN (
+            'unverified',
+            'verified',
+            'rejected'
+        )),
+
+    CONSTRAINT valid_destination_coordinates
+        CHECK (
+            (latitude IS NULL AND longitude IS NULL)
+            OR
+            (latitude BETWEEN -90 AND 90
+             AND longitude BETWEEN -180 AND 180)
+        )
+);
